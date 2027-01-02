@@ -1,6 +1,6 @@
 import argparse
 
-import chexpert
+from modular_jepa.data import chexpert
 
 
 def main() -> None:

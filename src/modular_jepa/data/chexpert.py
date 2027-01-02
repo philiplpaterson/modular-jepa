@@ -23,11 +23,19 @@ def sample_metadata(limit: int = 100):
         raise ValueError("limit must be positive")
     return dataset.table(REPORTS).to_pandas_dataframe(
         max_results=limit,
-        variables=["path_to_image", "frontal_lateral", "ap_pa", "section_impression", "split"],
+        variables=[
+            "path_to_image",
+            "frontal_lateral",
+            "ap_pa",
+            "section_impression",
+            "split",
+        ],
     )
 
 
-def open_image(split: Literal["train", "valid"], file_name: str | None = None) -> Image.Image:
+def open_image(
+    split: Literal["train", "valid"], file_name: str | None = None
+) -> Image.Image:
     """Decode an exact PNG index path, or the first file for a connectivity check."""
     table = dataset.table(PNG[split])
     if file_name is None:

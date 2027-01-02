@@ -1,10 +1,15 @@
 [project]
 name = "modular-jepa"
 version = "0.1.0"
-description = "Add your description here"
+description = "Image–report pairing and representation learning with CheXpert Plus"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "pandas>=3.1.2",
     "pillow>=13.0.0",
     "redivis>=0.23.0",
 ]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"

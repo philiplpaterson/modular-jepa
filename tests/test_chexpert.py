@@ -6,10 +6,10 @@ from unittest.mock import patch
 import pandas as pd
 from PIL import Image
 
-import chexpert
+from modular_jepa.data import chexpert
 
 
-@patch("chexpert.dataset")
+@patch("modular_jepa.data.chexpert.dataset")
 class AccessTests(unittest.TestCase):
     def test_bounded_metadata(self, dataset):
         with self.assertRaises(ValueError):
